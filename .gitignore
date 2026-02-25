@@ -1,0 +1,32 @@
+# Secrets and Local Config
+.env
+*.tfvars
+*.tfvars.json
+vcenter_config.json
+vcenter_config_deploy.json
+
+# Keep the example config and tfvars templates
+!vcenter_config.json.example
+!terraform.tfvars.example
+!.env.example
+
+# Terraform State (Contains plain-text secrets!)
+*.tfstate
+*.tfstate.backup
+terraform.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Large Files (OVA/ISO)
+*.ova
+*.iso
+
+# Backup and temporary files
+*.bak
+*.tmp
+*.swp
+*~
+
+# Keep the template
+!.env.example
+!vcenter_config.json.example

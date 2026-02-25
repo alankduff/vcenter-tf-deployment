@@ -1,0 +1,36 @@
+# VMware vCenter Terraform Configuration Example
+# Copy this file to terraform.tfvars and fill in your environment-specific values
+# 
+# IMPORTANT: terraform.tfvars is excluded from git (.gitignore)
+#            Keep sensitive credentials and IP addresses out of version control
+
+# --- ESXi Host Configuration ---
+esxi_host        = "192.168.1.50"          # ESXi host IP address
+esxi_user        = "root"                  # ESXi SSH username
+esxi_password    = "your_esxi_password"    # ESXi SSH password
+
+# --- vCenter Appliance Configuration ---
+vcenter_static_ip = "192.168.1.100"            # IP address for vCenter appliance
+vcenter_user      = "administrator@vsphere.local"  # vCenter admin user
+vcenter_password  = "your_vcenter_password"    # vCenter admin password (minimum 8 chars)
+
+# --- Infrastructure Configuration ---
+datacenter_name  = "Lab-Datacenter"     # Name for the vSphere datacenter
+cluster_name     = "Lab-Cluster"        # Name for the compute cluster
+datastore_name   = "DS1"           # Existing datastore name on ESXi
+network_name     = "VM Network"         # Existing network/portgroup name
+gateway          = "192.168.1.1"        # Network gateway IP address
+resource_pool    = "Resources"          # Resource pool name (usually "Resources" for default)
+
+# --- OVA File Path ---
+# Path to vCenter OVA file relative to Terraform working directory
+# Examples:
+#   - "images/VMware-vCenter-Server-Appliance-7.0.3.01800-22837322_OVF10.ova"
+#   - "/path/to/ova/VMware-vCenter-Server-Appliance-7.0.3.01800-22837322_OVF10.ova"
+ova_path         = "images/VMware-vCenter-Server-Appliance-7.0.3.01800-22837322_OVF10.ova"
+
+# --- Optional: VCSA CLI Deployment (if using rebuild_vcenter.sh) ---
+# These are only required if using the Bash script-based deployment instead of Terraform
+# distro_path      = "/path/to/vmware-distros"
+# vcsa_deploy_bin  = "/path/to/vmware-distros/tools/lin64-cli-installer/vcsa-deploy"
+# ovftool_bin      = "/path/to/vmware-distros/tools/lin64-ovftool/ovftool"

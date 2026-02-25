@@ -1,0 +1,41 @@
+{
+    "__version": "2.13.0",
+    "__type": "vcsa_embedded",
+    "new_vcsa": {
+        "esxi": {
+            "hostname": "ESXI_HOST_IP_OR_FQDN",
+            "username": "ESXi_USERNAME",
+            "password": "ESXi_PASSWORD",
+            "datastore": "DATASTORE_NAME",
+            "deployment_network": "NETWORK_NAME"
+        },
+        "appliance": {
+            "thin_disk_mode": true,
+            "deployment_option": "tiny",
+            "name": "VCENTER_APPLIANCE_NAME"
+        },
+        "network": {
+            "ip_family": "ipv4",
+            "mode": "static",
+            "ip": "VCENTER_IP_ADDRESS",
+            "prefix": "24",
+            "gateway": "GATEWAY_IP_ADDRESS",
+            "dns_servers": ["DNS_SERVER_IP"],
+            "system_name": "VCENTER_HOSTNAME_OR_IP"
+        },
+        "os": {
+            "password": "OS_ROOT_PASSWORD",
+            "ssh_enable": true,
+            "time_tools_sync": true
+        },
+        "sso": {
+            "password": "SSO_PASSWORD",
+            "domain_name": "DOMAIN_NAME"
+        }
+    },
+    "ceip": {
+        "settings": {
+            "ceip_enabled": false
+        }
+    }
+}
